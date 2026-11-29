@@ -844,5 +844,7 @@ HEADLESS / CI path (uses API tokens):
 
 Agents: ${AGENT_NAMES.join(', ')}.
 Adding an agent is one entry in runner/agents.mjs (headless) + one in this CLI's
-agentTargets() (install). See README.md for the cross-agent install matrix.`);
+agentTargets() (install). See README.md for the cross-agent install matrix.
+Composability: pair with web-resilience (Node 22.18+, \`wr audit <url>\`) for
+failure-matrix audits; see docs/resilience-integration.md.`);
 }

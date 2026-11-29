@@ -321,6 +321,58 @@ export async function testChromeSandboxPolicy() {
   }
 }
 
+// Verify that every Chrome launch passes keychain/audio safety flags and an
+// isolated temporary --user-data-dir that is cleaned up when close() returns.
+export async function testChromeSafetyFlags() {
+  const savedBin = process.env.CHROME_BIN;
+  const dir = mkdtempSync(join(tmpdir(), 'web-uplift-safety-flags-'));
+  try {
+    const argvFile = join(dir, 'argv');
+    const fake = join(dir, 'chrome');
+    writeFileSync(
+      fake,
+      `#!/bin/sh\nprintf '%s\\n' "$@" > "${argvFile}"\necho "DevTools listening on ws://127.0.0.1:9223/" 1>&2\nsleep 30\n`,
+      { mode: 0o755 },
+    );
+    process.env.CHROME_BIN = fake;
+
+    for (const headless of [true, false]) {
+      const chrome = await launchChrome({ headless, log: () => {}, transport: 'port' });
+      let profileDir = null;
+      try {
+        const args = readFileSync(argvFile, 'utf8').split('\n').filter(Boolean);
+        for (const required of ['--use-mock-keychain', '--password-store=basic', '--mute-audio']) {
+          assert(
+            args.includes(required),
+            `launchChrome(headless=${headless}) must pass ${required}, got argv: ${JSON.stringify(args)}`,
+          );
+        }
+        const userDataArg = args.find((a) => a.startsWith('--user-data-dir='));
+        assert(
+          userDataArg,
+          `launchChrome(headless=${headless}) must pass --user-data-dir, got argv: ${JSON.stringify(args)}`,
+        );
+        profileDir = userDataArg.slice('--user-data-dir='.length);
+        assert(
+          profileDir.startsWith(join(tmpdir(), 'web-uplift-cdp-')),
+          `--user-data-dir must be an isolated temp directory, got ${profileDir}`,
+        );
+        assert(existsSync(profileDir), `temp profile dir must exist while browser is alive: ${profileDir}`);
+      } finally {
+        await chrome.close();
+      }
+      assert(
+        profileDir && !existsSync(profileDir),
+        `temp profile dir must be removed on close(): ${profileDir}`,
+      );
+    }
+  } finally {
+    if (savedBin === undefined) delete process.env.CHROME_BIN;
+    else process.env.CHROME_BIN = savedBin;
+    rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 
 // web-uplift-17o: a starved host can leave the browser never answering, and until the CDP
 // deadline landed the evidence CLI waited INDEFINITELY (the dl6 reproduction). The honest
@@ -1532,6 +1584,7 @@ export const chromeCdpTests = [
   testChromeCandidateDiscovery,
   testLaunchRetryAndDiagnostics,
   testChromeSandboxPolicy,
+  testChromeSafetyFlags,
   testCdpDeadline,
   testLaunchAttributionForHungPrimitive,
   testOperatorLaunchAttribution,
