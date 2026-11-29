@@ -15,7 +15,7 @@
 // This file is the fast, browser-free foreground check. Run it directly:
 //   node tests/install-copy-symlink.mjs
 // It is also imported by tests/regression.mjs so the full gate covers it.
-import { cpSync, existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, utimesSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, linkSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, rmSync, symlinkSync, unlinkSync, utimesSync, writeFileSync } from 'node:fs';
 import { spawn, spawnSync } from 'node:child_process';
 import { tmpdir } from 'node:os';
 import { createRequire } from 'node:module';
@@ -1125,7 +1125,7 @@ export function createControlShim(sourceRoot) {
 export function removeControlShim(shimRoot) {
   for (const entry of readdirSync(shimRoot)) {
     const entryPath = join(shimRoot, entry);
-    if (lstatSync(entryPath).isSymbolicLink()) rmSync(entryPath, { force: true });
+    if (lstatSync(entryPath).isSymbolicLink()) unlinkSync(entryPath);
   }
   rmSync(shimRoot, { recursive: true, force: true });
 }

@@ -246,7 +246,7 @@ they help:
 
 - **Lighthouse** (http(s) targets only): `npx -y lighthouse <url>
   --output=json --quiet
-  --chrome-flags="--headless=new"` for LCP/CLS/TBT and the a11y /
+  --chrome-flags="--headless=new --use-mock-keychain --password-store=basic --mute-audio"` for LCP/CLS/TBT and the a11y /
   best-practices / SEO audits. Do NOT add `--no-sandbox`: Lighthouse launches
   its own Chrome against the same untrusted page, and the auditor's posture
   (web-uplift-d2l) is that the OS sandbox stays ON unless Chrome cannot start
@@ -269,6 +269,14 @@ they help:
   memlab analysis, and common leak-pattern diagnosis. Do not make it a
   dependency; the package native `heap` primitive is still the default evidence
   path.
+- **web-resilience** (optional, http(s) targets only, Node 22.18+): for
+  combined baseline + failure-matrix resilience audits (offline, DNS failure,
+  blocked JS/CSS/fonts, 2G/CPU throttling, memory pressure, frozen tab, zero
+  storage quota), pair `web-uplift` with `wr audit <url> --all --screenshot`
+  from `web-resilience`. Use its per-scenario output to enrich `be-resilient`,
+  `be-fast-and-stable`, and `be-memory-efficient`, then fix and re-verify
+  through the `web-uplift` hill-climb. See
+  [docs/resilience-integration.md](../../../docs/resilience-integration.md).
 - **Your own static tests**: when no tool fits, write a probe with `evaluate`
   (e.g. focus an element and read its computed outline; diff two heap summaries;
   measure the same component in two containers). This is the point of leaning on
