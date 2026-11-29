@@ -6,6 +6,11 @@ updates:
       interval: "weekly"
     groups:
       dependencies:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      security-updates:
+        applies-to: security-updates
         patterns:
           - "*"
   - package-ecosystem: "github-actions"
@@ -14,5 +19,10 @@ updates:
       interval: "weekly"
     groups:
       github-actions:
+        applies-to: version-updates
+        patterns:
+          - "*"
+      security-updates:
+        applies-to: security-updates
         patterns:
           - "*"
