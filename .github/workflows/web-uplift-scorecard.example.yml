@@ -26,15 +26,15 @@ jobs:
   scorecard:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
 
       # web-uplift drives the system Chrome via CDP (no Playwright/Puppeteer).
       - name: Install Chrome
-        uses: browser-actions/setup-chrome@v1
+        uses: browser-actions/setup-chrome@v2
 
       - name: Install web-uplift
         run: npm install -g web-uplift
@@ -61,7 +61,7 @@ jobs:
       # even if the gate failed, so reviewers can see where the site stands.
       - name: Upload scorecard
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: web-uplift-scorecard
           path: |
