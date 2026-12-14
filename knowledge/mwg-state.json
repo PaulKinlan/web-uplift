@@ -6,8 +6,8 @@
   "analysedVersion": "0.0.197",
   "appliedRulesVersion": "0.0.197",
   "analysedAt": "2026-11-06T20:15:11.201Z",
-  "lastCheckAt": "2026-12-14T12:38:20.635Z",
-  "lastCheckUpstreamVersion": "1.0.4",
+  "lastCheckAt": "2026-12-14T18:33:20.242Z",
+  "lastCheckUpstreamVersion": "1.0.5",
   "lastCheckSource": "https://registry.npmjs.org/modern-web-guidance/latest",
   "lastCheckResult": "delta",
   "lastAnalysis": {
@@ -73,11 +73,11 @@
   "rulesSha256": "7920e887c4f375054ebdf729a0d8491ca8416f47ff47df67c2aee60267bd3443",
   "basisSha256": "8ca68c6480964f44c8a325b653ef1e8fb1d1991aae58e33ef9dfbcc0b9985a8e",
   "lastAnchorCheck": {
-    "upstreamVersion": "1.0.4",
+    "upstreamVersion": "1.0.5",
     "result": "ok",
     "rules": 8,
     "anchors": 16,
-    "checkedAt": "2026-12-14T12:38:20.635Z",
-    "source": "https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-1.0.4.tgz"
+    "checkedAt": "2026-12-14T18:33:20.242Z",
+    "source": "https://registry.npmjs.org/modern-web-guidance/-/modern-web-guidance-1.0.5.tgz"
   }
 }
